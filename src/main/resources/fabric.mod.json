@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Cinema Scope",
   "description": "Adds cinematic black bars (2.39:1) while in-world.",
+  "icon": "assets/cinema_scope/icon.png",
   "authors": ["heconis"],
   "license": "MIT",
   "environment": "client",
