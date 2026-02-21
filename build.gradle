@@ -1,0 +1,67 @@
+plugins {
+    id 'fabric-loom' version '1.14-SNAPSHOT'
+}
+
+group = project.maven_group
+version = project.mod_version
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+loom {
+    // これを dependencies より前に実行する（clientAnnotationProcessor 等を Loom が生成する）
+    splitEnvironmentSourceSets()
+
+    // split した main/client の両方を mod に紐づける（環境によっては必須）
+    mods {
+        "cinema_scope" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+
+    mixin {
+        // Use Mixin's annotation processor for refmap generation.
+        useLegacyMixinAp = true
+        // Explicit refmap name (also referenced from cinemascope.mixins.json).
+        defaultRefmapName = "cinemascope.refmap.json"
+    }
+
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Mixin annotation processor（main / client 両方に入れる）
+    def mixinAp  = "net.fabricmc:sponge-mixin:0.13.4+mixin.0.8.5"
+    def mixinExt = "net.fabricmc:fabric-mixin-compile-extensions:0.6.0"
+
+    annotationProcessor mixinAp
+    annotationProcessor mixinExt
+
+    // Groovy DSL では configuration が存在すればこの書き方で OK
+    clientAnnotationProcessor mixinAp
+    clientAnnotationProcessor mixinExt
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}

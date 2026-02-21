@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "cinema_scope",
+  "version": "${version}",
+  "name": "Cinema Scope",
+  "description": "Adds cinematic black bars (2.39:1) while in-world.",
+  "authors": ["heconis"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "cinemascope.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
