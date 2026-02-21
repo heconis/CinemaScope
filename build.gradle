@@ -7,6 +7,7 @@ version = project.mod_version
 
 repositories {
     maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://maven.terraformersmc.com/' }
     mavenCentral()
 }
 
@@ -35,6 +36,8 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     // Mixin annotation processor（main / client 両方に入れる）
     def mixinAp  = "net.fabricmc:sponge-mixin:0.13.4+mixin.0.8.5"
